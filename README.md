@@ -17,11 +17,18 @@
 | اين (Arabic ي or ك) | blue: looks right, wrong letter code | این |
 | می ناب، نماز می‌گزارم | none: these are correct | |
 
-The font only draws lines. It never changes your text: copy it and you get exactly what you typed.
+There are two fonts:
+- **Ghalatyab** draws only the lines.
+- **Ghalatyab Notes** also writes the right letter, small and green, under the wrong one: «ذ» under «گزاشتم», «و» under «خاهر». A small green bow under a space means
+  "join these two with a half-space". When the font knows no simple fix there is only the red line. Give it generous line spacing (about 2.5).
+
+![Ghalatyab Notes: small green letters under the red lines](images/demo.png)
+
+The fonts only draw. They never change your text: copy it and you get exactly what you typed.
 
 ## Use it
 
-**On your computer:** install [`fonts/Ghalatyab-Regular.ttf`](fonts/Ghalatyab-Regular.ttf) and choose *Ghalatyab* in your editor.
+**On your computer:** install [`fonts/Ghalatyab-Regular.ttf`](fonts/Ghalatyab-Regular.ttf) or [`fonts/GhalatyabNotes-Regular.ttf`](fonts/GhalatyabNotes-Regular.ttf) and choose *Ghalatyab* or *Ghalatyab Notes* in your editor.
 The app must support OpenType contextual rules and colour fonts. Checked: Chrome, Firefox, and the engines behind Safari and TextEdit.
 Not checked: Microsoft Word, Google Docs, Windows apps.
 
@@ -48,8 +55,9 @@ The demo page with a "fix and copy" button is [`docs/index.html`](docs/index.htm
 - **No line does not mean correct.** On a public list of real mistakes it finds 204 of 344 same-sound mistakes, but only 567 of 3,810 mistakes of any kind.
 - It can be wrong, mostly on names and rare words.
 - It knows words and the word beside them, not grammar or meaning.
+- Ghalatyab Notes can suggest the wrong letter when the mark itself is wrong. With tight line spacing its letters can touch the next line.
 - In Safari's plain text boxes a loose «می» gets no line.
-- Only the Regular weight exists. The web font is 515 KB.
+- Only the Regular weight exists. The web font is 515 KB (Notes: 616 KB).
 
 ## How it works
 A font may swap letter shapes depending on their neighbours; that is how Persian letters join. Ghalatyab uses the same feature (OpenType `calt`)
@@ -59,8 +67,9 @@ None of the word lists were typed by hand: they come from counts in 24 million w
 ## Build and test
 ```sh
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python build_font.py && .venv/bin/python docs/build.py     # under a minute
-.venv/bin/python test/test_rules.py && node test/fix_cases.js
+.venv/bin/python build_font.py && .venv/bin/python build_font.py --notes     # one to two minutes each
+.venv/bin/python docs/build.py
+.venv/bin/python test/test_rules.py && .venv/bin/python test/test_notes.py && node test/fix_cases.js
 ```
 `rules/` has the scripts that made the rules (`count.py`, `cited.py`, `near.py`, `make.py`); their inputs are named at the top of each file.
 

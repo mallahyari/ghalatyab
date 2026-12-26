@@ -3,8 +3,8 @@
 <meta name="description" content="Ghalatyab: a Persian font that underlines spelling and half-space mistakes by itself.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:PP;src:url(Ghalatyab-Regular.woff2) format("woff2")}
-@font-palette-values --night{font-family:PP;base-palette:1;override-colors:0 #ff6b61,1 #73b3ff}
+@font-face{font-family:PP;src:url(Ghalatyab-Regular.woff2) format("woff2")}@font-face{font-family:PN;src:url(GhalatyabNotes-Regular.woff2) format("woff2")}
+@font-palette-values --night{font-family:PP,PN;base-palette:1;override-colors:0 #ff6b61,1 #73b3ff}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#140d0c);--ink:light-dark(#15110f,#f6efec);--red:light-dark(#d5190f,#e5281c);--soft:light-dark(#5d5552,#bdb0ab);--rule:light-dark(#15110f,#f6efec)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{font-palette:--night}}:root[data-theme=dark] body{font-palette:--night}
@@ -16,6 +16,7 @@ h1{font-size:clamp(30px,5.4vw,52px);line-height:1.45;font-weight:400;margin-bloc
 h2{font-size:clamp(24px,3.4vw,34px);font-weight:400;line-height:1.5;margin-block:0 18px}
 #tool{margin-top:calc(-1*clamp(72px,9vw,100px))}
 #t{background:var(--bg);border:2px solid var(--rule);border-radius:6px;padding:clamp(14px,2.4vw,28px);font-size:clamp(24px,3.6vw,36px);line-height:2.1;min-height:6.6em;outline:0;overflow-wrap:anywhere}
+.notes{font-family:PN,PP,Tahoma,sans-serif}.notes #t{line-height:2.6}.notes dt{line-height:2.4}.notes dd{line-height:2.3}.sw{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-inline-start:auto;cursor:pointer}.sw input{width:24px;height:24px;margin:0;accent-color:var(--red)}
 #t:focus{box-shadow:0 0 0 4px light-dark(#f6b9b4,#7d2019)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:14px 0}
 button{font:inherit;line-height:1.5;min-height:48px;padding:8px 20px;border:2px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
@@ -31,7 +32,7 @@ footer{padding:clamp(44px,7vw,84px) max(5vw,16px) 40px;color:var(--soft);font-si
 <header><h1>فونتی که زیر غلط‌ها خط می‌کشد</h1><p>این‌جا بنویسید. خط‌ها را خود فونت می‌کشد، بی‌برنامه و بی‌اینترنت.</p></header>
 <main>
 <section id="tool"><div id="t" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="متن شما" spellcheck="false"></div>
-<div class="row"><button class="go" id="fix">درست کن و کپی کن</button><button id="undo" hidden>برگردان</button><button id="sample">متن نمونه</button><button id="clear">پاک کن</button></div>
+<div class="row"><button class="go" id="fix">درست کن و کپی کن</button><button id="undo" hidden>برگردان</button><button id="sample">متن نمونه</button><button id="clear">پاک کن</button><label class="sw"><input type="checkbox" id="notes">نشان دادن حرف درست</label></div>
 <p id="say" role="status"></p></section>
 <section><h2>چه چیزهایی را نشان می‌دهد؟</h2><dl id="d"></dl></section>
 <section class="how"><h2>چطور کار می‌کند؟</h2><div class="two">
@@ -39,7 +40,7 @@ footer{padding:clamp(44px,7vw,84px) max(5vw,16px) 40px;color:var(--soft);font-si
 <p>متن شما عوض نمی‌شود. فقط اگر دکمه‌ی قرمز را بزنید، غلط‌هایی که جواب روشنی دارند درست می‌شوند و متن کپی می‌شود.</p>
 <p>قاعده‌ها از شمردن ۲۴ میلیون واژه‌ی ویکی‌پدیای فارسی به دست آمده‌اند.</p>
 <p>همه‌ی غلط‌ها را پیدا نمی‌کند و گاهی هم اشتباه می‌کند، بیشتر در نام‌ها. با دستور زبان هم کاری ندارد.</p></div></section>
-<section><h2>فونت را بگیرید</h2><p>برای نصب روی کامپیوتر <a href="https://github.com/mallahyari/ghalatyab/raw/main/fonts/Ghalatyab-Regular.ttf">فایل TTF</a> و برای وب‌سایت <a href="https://github.com/mallahyari/ghalatyab/raw/main/fonts/Ghalatyab-Regular.woff2">فایل WOFF2</a>. رایگان و متن‌باز است: <a href="https://github.com/mallahyari/ghalatyab">کد در گیت‌هاب</a>.</p></section>
+<section><h2>فونت را بگیرید</h2><p>فقط با خط: <a href="https://github.com/mallahyari/ghalatyab/raw/main/fonts/Ghalatyab-Regular.ttf">برای کامپیوتر (TTF)</a>، <a href="https://github.com/mallahyari/ghalatyab/raw/main/fonts/Ghalatyab-Regular.woff2">برای وب‌سایت (WOFF2)</a></p><p>با خط و حرف درست: <a href="https://github.com/mallahyari/ghalatyab/raw/main/fonts/GhalatyabNotes-Regular.ttf">برای کامپیوتر (TTF)</a>، <a href="https://github.com/mallahyari/ghalatyab/raw/main/fonts/GhalatyabNotes-Regular.woff2">برای وب‌سایت (WOFF2)</a></p><p> رایگان و متن‌باز است: <a href="https://github.com/mallahyari/ghalatyab">کد در گیت‌هاب</a>.</p></section>
 </main>
 <footer dir="ltr" lang="en"><p>A Persian font that underlines missing half-spaces, misspellings and Arabic letter codes by itself. Based on Vazirmatn (OFL). Word lists: Hazm, Lilak and Persian Wikipedia. Inspired by Geist Proof.</p></footer>
 <script src="rules.js"></script><script src="fix.js"></script>
@@ -49,6 +50,8 @@ const S='دیروز با بچه ها به کتابخانه رفتیم. دوست�
 const put=s=>{t.textContent='';s.split('\n').forEach((l,i)=>{if(i)t.append(document.createElement('br'));t.append(l)})};
 const get=()=>t.innerText.replace(/\u00a0/g,' ').replace(/\n$/,'');
 const save=()=>{try{localStorage.setItem(K,get())}catch(e){}};
+const n=$('notes'),show=()=>document.body.classList.toggle('notes',n.checked);try{n.checked=localStorage.getItem(K+'-notes')!=='0'}catch(e){n.checked=true}show();
+n.onchange=()=>{show();try{localStorage.setItem(K+'-notes',n.checked?'1':'0')}catch(e){}};
 let old=null;const say=s=>$('say').textContent=s,forget=()=>{old=null;$('undo').hidden=true};
 let kept=null;try{kept=localStorage.getItem(K)}catch(e){}put(kept||S);
 // Chrome keeps the old lines on letters next to an edit; switching between two equal font settings makes it lay the text out again
@@ -60,5 +63,5 @@ $('fix').onclick=async()=>{const a=get(),r=fixPersian(a);if(!a.trim()){say('او
 $('undo').onclick=()=>{put(old);save();forget();say('متن قبلی برگشت.')};
 $('sample').onclick=()=>{put(S);save();forget();say('')};
 $('clear').onclick=()=>{put('');save();forget();say('');t.focus()};
-$('d').innerHTML=[['می روم','نیم‌فاصله‌ی جاافتاده. درستش «می‌روم» است. «کتاب ها»، «بزرگ تر» و «رفته اند» هم همین‌طور.'],['حاظر','غلط املایی. درستش «حاضر» است.'],['اين','خط آبی: ظاهرش درست است، ولی با حرف عربی تایپ شده و جست‌وجو شاید پیدایش نکند.'],['می ناب','این یکی درست است، پس خطی ندارد.']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('d').innerHTML=[['می روم','نیم‌فاصله‌ی جاافتاده. درستش «می‌روم» است. «کتاب ها»، «بزرگ تر» و «رفته اند» هم همین‌طور.'],['حاظر','غلط املایی. درستش «حاضر» است.'],['اين','خط آبی: ظاهرش درست است، ولی با حرف عربی تایپ شده و جست‌وجو شاید پیدایش نکند.'],['خاهر','حرف سبز می‌گوید چه باید می‌نوشتید: این‌جا «و» جا افتاده. کمان سبز یعنی این دو تکه را با نیم‌فاصله به هم وصل کنید.'],['می ناب','این یکی درست است، پس خطی ندارد.']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 }</script></body></html>

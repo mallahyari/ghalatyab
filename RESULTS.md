@@ -19,3 +19,8 @@ which look identical and now get their own blue line. This test was not repeated
 Of removed half-spaces, an early version found 41%; compounds such as «دانش آموختگان» are not covered. Some of the test text was read while fixing
 bugs, so these numbers are a little kinder than a fresh test would be. FAspell mistakes were never used to make rules, but the list was looked at
 between versions.
+
+## Ghalatyab Notes
+Same rules, plus a small green letter or bow. `test/test_notes.py` checks 27 cases of what is written, and that everything except the notes equals the plain font:
+no difference in 50,390 texts (every known misspelling, and held-out sentences when their file is given). Of the 50,351 misspellings, 47,214 get a letter; the others have no sure or no simple fix.
+Speed: about 540 µs per sentence (plain font about 490). Pictures looked right in Chrome, Firefox and WebKit. Whether readers find the notes clear has not been tested.
