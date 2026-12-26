@@ -22,9 +22,33 @@ There are two fonts:
 - **Ghalatyab Notes** also writes the right letter, small and green, under the wrong one: «ذ» under «گزاشتم», «و» under «خاهر». A small green bow under a space means
   "join these two with a half-space". When the font knows no simple fix there is only the red line. Give it generous line spacing (about 2.5).
 
-![Ghalatyab Notes: small green letters under the red lines](images/demo.png)
+![Typing in Ghalatyab Notes: the right letters appear in green under the red lines](images/notes.gif)
+
+The same sentence in both (right: Ghalatyab, left: Ghalatyab Notes):
+
+![The two fonts side by side](images/two-fonts.png)
 
 The fonts only draw. They never change your text: copy it and you get exactly what you typed.
+
+## By the numbers
+
+| | |
+|---|---|
+| Misspellings the font knows | **50,351** |
+| – a letter that sounds the same (ز ذ ض ظ, س ص ث, ت ط, ه ح, غ ق, ا ع آ) | 33,148 |
+| – another wrong letter | 9,095 |
+| – two letters swapped | 3,643 |
+| – a letter missing | 1,365 |
+| – marked, but with no sure correction | 3,100 |
+| Different correct words behind them | 14,132 |
+| Real words marked only beside certain neighbours («چرخه حیاط») | 2,386 word pairs |
+| Words after which a separate ending is marked («بزرگ تر», «رفته ایم») | 2,977 word and ending pairs |
+| Text counted to make the rules | 23.7 million words of Persian Wikipedia, 208,918 different words |
+| Dictionaries used as a check | Hazm and Lilak, about 100,000 words together |
+| Size of the web font | Ghalatyab 515 KB, Ghalatyab Notes 616 KB |
+| Time to lay out a sentence | about 0.5 ms |
+
+The font stores the mistakes, not a full dictionary, so a wrong word it has never seen gets no line.
 
 ## Use it
 
