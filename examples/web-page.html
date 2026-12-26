@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ghalatyab on a web page</title>
+<style>
+  @font-face { font-family: Ghalatyab; src: url(../fonts/Ghalatyab-Regular.woff2) format("woff2"); }
+  /* The font has a second set of line colours for dark pages. */
+  @font-palette-values --night { font-family: Ghalatyab; base-palette: 1; }
+  body { font: 24px/2 Ghalatyab, Tahoma, sans-serif; max-width: 34em; margin: 2em auto; padding: 0 16px; }
+  .dark { background: #111; color: #eee; padding: 8px 20px; font-palette: --night; }
+  #box { border: 2px solid; border-radius: 6px; padding: 8px 16px; min-height: 5em; }
+  h2 { font-size: 20px; }
+</style>
+
+<h2>۱. متن ساده</h2>
+<p>کتاب را روی میز گزاشتم. بچه ها حاظر نبودند.</p>
+
+<h2>۲. زمینه‌ی تیره</h2>
+<p class="dark">کتاب را روی میز گزاشتم. بچه ها حاظر نبودند. اين هم خط آبی دارد.</p>
+
+<h2>۳. جای نوشتن</h2>
+<div id="box" contenteditable="plaintext-only" spellcheck="false">چرخه حیاط و حیات مدرسه را با هم اشتباه می گیرم.</div>
+
+<script>
+  // Chrome keeps old lines on the letters next to an edit. Switching between two equal
+  // font settings after each key makes it draw the text again.
+  const box = document.getElementById("box");
+  let flip = false;
+  box.addEventListener("input", () => {
+    flip = !flip;
+    box.style.fontFeatureSettings = flip ? '"calt" 1' : '"calt" 1, "kern" 1';
+  });
+</script>
+</html>
