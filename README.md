@@ -1,4 +1,4 @@
-# Ghalatyab · غلط‌یاب
+# Ghalatyab · غلط یاب
 
 **A Persian font that underlines your mistakes.** No app, no AI model, no internet: the rules are inside the font.
 
