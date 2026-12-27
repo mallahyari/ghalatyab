@@ -54,7 +54,8 @@ The font stores the mistakes, not a full dictionary, so a wrong word it has neve
 
 **On your computer:** install [`fonts/Ghalatyab-Regular.ttf`](fonts/Ghalatyab-Regular.ttf) or [`fonts/GhalatyabNotes-Regular.ttf`](fonts/GhalatyabNotes-Regular.ttf) and choose *Ghalatyab* or *Ghalatyab Notes* in your editor.
 The app must support OpenType contextual rules and colour fonts. Checked: Chrome, Firefox, and the engines behind Safari and TextEdit.
-Not checked: Microsoft Word, Google Docs, Windows apps.
+Not checked yet: Microsoft Word and Windows apps.
+Google Docs does not work, because it does not accept your own fonts: correct the text on the [demo page](https://mallahyari.github.io/ghalatyab/) and paste it back.
 
 **On a web page:**
 ```css
