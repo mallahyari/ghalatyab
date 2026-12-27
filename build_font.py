@@ -218,7 +218,7 @@ def main():
 
     if NOTES:
         same = json.loads((HERE / "rules/rules.json").read_text())
-        fixes = [*same["wrong"].items(), *same["mi_wrong"].items(), *((r[2], r[3]) for r in same["near"])]
+        fixes = [*same["wrong"].items(), *same["mi_wrong"].items(), *((r[2], r[3]) for r in same["near"]), *((r[1], r[2]) for r in same["half_near"])]
         for g_, letter, where in sorted({n for m, w in fixes if w for n in notes_for(m, w).values()}):
             written.setdefault((letter, where), set()).update(kin(g_))
             for g in sorted(kin(g_)):
@@ -337,6 +337,10 @@ def main():
         else:
             after.add([1], code(w), [sp, *code(c)], False)
             after.add([], code(w), [sp, *code(c)], told(w, fix))
+    joined = Rules(with_half, of, letters)  # «قانون‌گزار»
+    for c, w, fix in sorted(data["half_near"], key=lambda r: (code(r[1])[0], -len(r[1]), r)):
+        joined.add([DIGIT, *rev(c)], code(w), [1], False)
+        joined.add([DIGIT, *rev(c)], code(w), [], told(w, fix))
     verb = Rules(letters, of, {g: 1 for g in glyphs[" "]})
     for w in ("نمی", "می"):
         verb.add([1], code(w), [], False)
@@ -371,7 +375,7 @@ def main():
         part = Rules(around, of, letters)
         part.rules = [r for r in tail.rules if r[1] == code(s)]
         tails += part.subtables(order, ADD, [([], code(s), [1], False)])
-    new = [own, lookup(6, wine.subtables(order, ADD) + keep.subtables(order, ADD) + before.subtables(order, ADD) + after.subtables(order, ADD) + verb.subtables(order, ADD) + after_mi.subtables(order, ADD) + half.subtables(order, ADD) + words.subtables(order, ADD, inside)), lookup(6, tails)]
+    new = [own, lookup(6, wine.subtables(order, ADD) + keep.subtables(order, ADD) + joined.subtables(order, ADD) + before.subtables(order, ADD) + after.subtables(order, ADD) + verb.subtables(order, ADD) + after_mi.subtables(order, ADD) + half.subtables(order, ADD) + words.subtables(order, ADD, inside)), lookup(6, tails)]
 
     # 3. Arabic ي and ك get a blue line, but not next to a red one and not in Arabic text (ة or إ close by, or a word with ال)
     arab = ot.MultipleSubst()

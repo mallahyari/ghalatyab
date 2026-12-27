@@ -34,18 +34,19 @@ The fonts only draw. They never change your text: copy it and you get exactly wh
 
 | | |
 |---|---|
-| Misspellings the font knows | **50,351** |
-| – a letter that sounds the same (ز ذ ض ظ, س ص ث, ت ط, ه ح, غ ق, ا ع آ) | 33,148 |
+| Misspellings the font knows | **50,541** |
+| – a letter that sounds the same (ز ذ ض ظ, س ص ث, ت ط, ه ح, غ ق, ا ع آ) | 33,338 |
 | – another wrong letter | 9,095 |
 | – two letters swapped | 3,643 |
 | – a letter missing | 1,365 |
 | – marked, but with no sure correction | 3,100 |
-| Different correct words behind them | 14,132 |
-| Real words marked only beside certain neighbours («چرخه حیاط») | 2,386 word pairs |
+| Different correct words behind them | 14,312 |
+| Real words marked only beside certain neighbours («چرخه حیاط», «سپاس گذارم») | 2,616 word pairs |
+| The same after a half-space («قانون‌گزار») | 251 word pairs |
 | Words after which a separate ending is marked («بزرگ تر», «رفته ایم») | 2,977 word and ending pairs |
 | Text counted to make the rules | 23.7 million words of Persian Wikipedia, 208,918 different words |
 | Dictionaries used as a check | Hazm and Lilak, about 100,000 words together |
-| Size of the web font | Ghalatyab 515 KB, Ghalatyab Notes 616 KB |
+| Size of the web font | Ghalatyab 523 KB, Ghalatyab Notes 620 KB |
 | Time to lay out a sentence | about 0.5 ms |
 
 The font stores the mistakes, not a full dictionary, so a wrong word it has never seen gets no line.
@@ -81,12 +82,13 @@ The demo page with a "fix and copy" button is [`docs/index.html`](docs/index.htm
 - It can be wrong, mostly on names and rare words.
 - It knows words and the word beside them, not grammar or meaning.
 - Ghalatyab Notes can suggest the wrong letter when the mark itself is wrong. With tight line spacing its letters can touch the next line.
+- In typing boxes, Chrome cuts words at a half-space, so «قانون‌گزار» gets no line there.
 - In Safari's plain text boxes a loose «می» gets no line.
-- Only the Regular weight exists. The web font is 515 KB (Notes: 616 KB).
+- Only the Regular weight exists. The web font is 523 KB (Notes: 620 KB).
 
 ## How it works
 A font may swap letter shapes depending on their neighbours; that is how Persian letters join. Ghalatyab uses the same feature (OpenType `calt`)
-to add a zero-width line behind the letters of a wrong word. It knows about 50,000 misspellings, 2,400 neighbour rules and the half-space rules.
+to add a zero-width line behind the letters of a wrong word. It knows about 50,000 misspellings, 2,600 neighbour rules and the half-space rules.
 None of the word lists were typed by hand: they come from counts in 24 million words of Persian Wikipedia, checked against dictionaries.
 
 ## Build and test

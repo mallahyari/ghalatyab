@@ -208,12 +208,39 @@ for m, w in wrong.items():
         rivals = {x for x in rivals if len(x) > 2 and len(x) != len(m) or len(x) == len(m) and all(a == b or b in swap.get(a, ()) or b in beside.get(a, ()) for a, b in zip(m, x))}
     if any(U[x] / ease * (2 if len(x) == len(m) else 1000 if "ع" in w and "ع" not in m else other) >= weight.get(w, U.get(w, 0)) for x in rivals if x[0] == m[0] or x[0] == w[0]):
         wrong[m] = ""
+# 5. «گزار» (to perform: «نمازگزار») and «گذار» (to place: «قانون‌گذار») at the end of a compound. The dictionaries and counts say which one a first
+# part takes; the other one is marked, written together, with a half-space or with a space. Rare compounds count too, because this is a very common mistake.
+A, B = "گزار", "گذار"
+part = re.compile(f"([^{Z}]+){Z}?({A}|{B})")
+seen = {}
+for words_, weigh in ((U, lambda w: U[w]), (known, lambda w: 0)):
+    for w in words_:
+        if m := re.match(part, w):
+            e = seen.setdefault(m[1], {A: [0, False], B: [0, False]})[m[2]]
+            e[0] += weigh(w)
+            e[1] |= w in known
+compound, half_near, near_more = [], [], []
+for c, e in sorted(seen.items()):
+    good, bad = sorted((A, B), key=lambda x: (e[x][0], e[x][1]), reverse=True)
+    n, listed = e[good]
+    if (c not in known or not OK.fullmatch(c) or len(c) < 2 or c.endswith("می") or n < 20 and c + "گ" in known  # «ریگ‌زار», «خلنگ‌زار»
+            or not (n >= 20 or listed and n >= 2) or not listed and n < 30 or e[bad][0] * (20 if n >= 100 else 5) > n or e[bad][1] and e[bad][0] > 10):  # «کارگذار» is a word of its own
+        continue
+    small = len(c) < 3 or c in ("فرو", "باز")  # verb particles: «بر گذار» may be "on the transition"
+    compound.append((c, good, n, e[bad][0]))
+    for end in ("", "ی", "ان") if small else ("", "ی", "ان", "م", "یم"):
+        half_near.append([c, bad + end, good + end])
+        if not small:
+            near_more.append(["before", c, bad + end, good + end])
+        if c[-1] != "ه" and c + bad + end not in real:
+            wrong[c + bad + end] = c + good + end
+print("compounds", len(compound), compound)
 # of those, the ones that never begin a verb need no space after them («می ناب» at the end of a line)
 starts = [k[3:] for k, v in U.items() if k.startswith("می" + Z) and v >= 5]
 whole = [w for w in after_mi if len(w) > 2 and not any(v.startswith(w) for v in starts)]
 out = {"loose": loose, "after_mi": after_mi, "after_mi_open": whole, "after": after, "wrong": dict(sorted(wrong.items())),
        "after_half": sorted(m for m, w in wrong.items() if m in more and m in verb_slips and m[0] != "ن"), "mi_wrong": dict(sorted(mi_wrong.items())),
-       "keep": sorted(keep), "near": json.loads((H / "rules/near.json").read_text())}  # also wrong after «می‌»
+       "keep": sorted(keep), "near": json.loads((H / "rules/near.json").read_text()) + near_more, "half_near": half_near}  # also wrong after «می‌»
 (H / "rules/rules.json").write_text(json.dumps(out, ensure_ascii=False, indent=0))
 print("exceptions after می:", after_mi)
 print("no suggestion for", sum(not w for w in wrong.values()))

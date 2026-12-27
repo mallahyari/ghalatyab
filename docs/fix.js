@@ -8,6 +8,7 @@
     const tails = Object.fromEntries(ends.map(e => [e, new Set(R.after[e])]));
     const after = (w, e) => { for (let i = 0; i < w.length - 2; i++) if (tails[e].has(w.slice(i))) return true; return false; };
     const near = new Map(R.near.map(([side, c, w, b]) => [side + c + " " + w, b])), pairs = new Set(R.near.map(r => r[2])), keep = new Set(R.keep.map(r => r.join(" ")));
+    const joined = new Map(R.half_near.map(([c, w, b]) => [c + Z + w, b]));  // «قانون‌گزار»
     const last = s => bare((s.match(new RegExp(`([${L}${M}]+)[ \\u00a0]$`)) || [])[1] || ""), first = s => bare((s.match(new RegExp(`^[ \\u00a0]([${L}${M}]+)`)) || [])[1] || "");
     return function (text) {
       let fixed = 0, left = 0;
@@ -25,6 +26,10 @@
           let b = near.get("before" + last(left_) + " " + b0);
           for (let n = right.length; !b && n > 2; n--) b = near.get("after" + right.slice(0, n) + " " + b0);
           if (b) { fixed++; return b; }
+        }
+        if (all[at - 1] === Z) {
+          const c = bare((left_.match(new RegExp(`([${L}${M}]+)${Z}$`)) || [])[1] || "");
+          for (let i = 0; i < c.length - 1; i++) { const b = joined.get(c.slice(i) + Z + b0); if (b) { fixed++; return b; } }
         }
         const own = left_.replace(/ن?می[ \u00a0\u200c]$/, "");
         if (keep.has(last(own) + " " + b0) || keep.has(last(left_) + " " + b0.replace(/^(ن?می|ب|ن)/, ""))) return w;

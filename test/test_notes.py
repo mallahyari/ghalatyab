@@ -27,11 +27,13 @@ CASES = {
     "گزاشتم": "ذ", "حاظر": "ض", "لسه": "ث", "ادرس": "آ", "میگزارم": "ذ", "می گزارم": "⌣ذ", "می‌گزارم": "ذ",
     "خاهر": "و", "استفده": "ا", "فعایت": "ل", "اطلعات": "ا", "جعمیت": "مع", "گسرتش": "تر", "کیفبت": "ی",
     "چرخه حیاط": "ت", "حیات مدرسه": "ط", "می روم": "⌣", "مي روم": "⌣", "کتاب ها": "⌣", "رفته ایم": "⌣", "بزرگ تر": "⌣",
+    "نمازگذار": "ز", "سپاسگذارم": "ز", "قانون‌گزار": "ذ", "سرمایه گزاری": "ذ", "برگذار": "ز",
+    "نمازگزار": "", "سپاس‌گزارم": "", "قانون‌گذار": "", "کارگذاری": "", "ریگزار": "", "بر گذار از": "",
     "اين": "", "گذاشتم": "", "می‌روم": "", "نماز می‌گزارم": "", "می ناب": "", "واقا": "",
 }
 bad = [(t, notes(t), want) for t, want in CASES.items() if notes(t) != want]
 rules = json.loads((H / "rules/rules.json").read_text())
-texts = [f"{w} را" for w in rules["wrong"]] + [f"کتاب {w}" for w in rules["loose"]] + list(CASES)
+texts = [f"{w} را" for w in rules["wrong"]] + [f"کتاب {w}" for w in rules["loose"]] + [f"{c}\u200c{w}" for c, w, _ in rules["half_near"]] + list(CASES)
 if len(sys.argv) > 1:
     texts += [x for v in json.load(open(sys.argv[1])).values() for x in v[:5000]]
 other = [t for t in texts if [g for g in shape(NOTES, t) if not g[0].startswith("note.")] != shape(PLAIN, t)]
